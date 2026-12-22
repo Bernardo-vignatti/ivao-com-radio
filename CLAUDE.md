@@ -379,8 +379,7 @@ iPhone, headset sem fio. O VB-Cable continua instalado mas
 não é mais usado. Tem VPN e placa virtual do Hyper-V além da rede de
 verdade; o `lan_ip()` acha o IP certo por seguir a rota padrão. Detalhes da
 máquina (pasta, nome do PC, IP) ficam na memória local do Claude, não aqui:
-o repositório é público. Ele não é programador
-experiente — prefira instruções de terminal completas a descrições do que
+o repositório é público. Prefira instruções de terminal completas a descrições do que
 fazer, e explique erros em vez de só entregar o comando.
 
 ## Verificado e não verificado

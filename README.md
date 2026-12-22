@@ -1,20 +1,19 @@
-# COM — your iPhone as a radio panel for IVAO
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-FFA524.svg)](LICENSE)
-![Windows](https://img.shields.io/badge/PC-Windows%2010%2F11-293134.svg)
-![MSFS](https://img.shields.io/badge/sim-MSFS%202020-293134.svg)
-![Python](https://img.shields.io/badge/python-3.12%2B-293134.svg)
+<img src="app/static/icon-180.png" width="88" alt="COM">
 
-**[Leia em português](README.pt-BR.md)**
+# COM
 
-COM turns an iPhone into a panel-mounted comm radio for flying on the IVAO
-network with Microsoft Flight Simulator: a gas-discharge style display with
-active and standby frequencies, a swap key, a dual tuning knob, a big
-push-to-talk button, and the list of ATC online around you, sorted by
-distance. Tap a controller and their frequency goes to standby, just like a
-real radio.
+**Your iPhone as a radio panel for IVAO and Microsoft Flight Simulator.**<br>
+Push-to-talk, active and standby frequencies and nearby ATC. Audio stays on the PC.
 
-Audio and microphone stay on the PC. The phone is only the panel.
+[![Tests](https://github.com/Bernardo-vignatti/ivao-com-radio/actions/workflows/tests.yml/badge.svg)](https://github.com/Bernardo-vignatti/ivao-com-radio/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-FFA524)](LICENSE)
+![Windows](https://img.shields.io/badge/PC-Windows%2010%2F11-293134)
+![MSFS](https://img.shields.io/badge/sim-MSFS%202020-293134)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776ab?logo=python&logoColor=white)
+
+[**Download**](https://github.com/Bernardo-vignatti/ivao-com-radio/releases/latest) · [Leia em português](README.pt-BR.md)
 
 <p align="center">
   <img src="docs/radio.png" width="250" alt="Radio screen while someone is transmitting: green frame, seven-segment display with active 122.800 and standby 118.700, tuning knob, green PTT button, list of nearby ATC">
@@ -25,30 +24,24 @@ Audio and microphone stay on the PC. The phone is only the panel.
   <img src="docs/pc-window.png" width="600" alt="PC app dashboard with status cards, a mirror of the radio, the IVAO audio level chart and nearby ATC">
 </p>
 
+</div>
+
+## Why it exists
+
+Flying online means tuning and talking while your hands are busy with the aircraft. COM puts a panel-mounted radio on the phone you already have, with a real-looking display, a dual knob and a big push-to-talk button. Tap a controller and the frequency goes to standby, like on a real radio.
+
 ## Features
 
-- **Push-to-talk** from the phone, with a dead-man switch: if Wi-Fi drops while
-  you hold the button, the PC releases the key in 700 ms, so you never get
-  stuck transmitting.
-- **Active and standby frequencies** read from and written to the simulator.
-  Swap like a real radio. Tune standby with the dual knob (outer ring MHz,
-  inner knob kHz; tap the inner knob for 8.33 kHz channels) or type it on the
-  keypad.
-- **Nearby ATC** from IVAO's public data, sorted by distance from your
-  aircraft. Tap one to load it into standby.
-- **Receive indicator.** The whole screen frame turns green when someone is
-  talking and red when you are, readable from the corner of your eye with the
-  phone in a mount.
-- **Real app feel.** Add it to the home screen once; it opens full screen and
-  shows "Waiting for the PC" until you start COM on the computer, then the
-  radio appears on its own.
-- **No audio setup.** No virtual cables and no routing: COM watches IVAO's
-  volume in the Windows mixer to know when someone is speaking.
-- **PC dashboard in the system tray.** A window shows each part's status, a
-  live audio chart for tuning the squelch, the PTT key and every setting.
-  Closing it keeps COM running in the tray; quit from the tray menu.
-- **Updates itself.** When a new version is out on GitHub, the window says so;
-  one click downloads it, checks it, installs it and reopens COM.
+| | |
+|---|---|
+| 🎙️ **Push-to-talk** | With a dead-man switch: if Wi-Fi drops while you hold the button, the PC releases the key in 700 ms. |
+| 📻 **Active and standby** | Read from and written to the simulator. Tune with the dual knob, including 8.33 kHz channels, or the keypad. |
+| 🗼 **Nearby ATC** | Public IVAO data, sorted by distance from your aircraft. Tap to load into standby. |
+| 🟢 **Receive indicator** | The whole frame turns green when someone talks and red when you do. |
+| 📱 **Feels like an app** | Opens full screen from the home screen and waits for the PC on its own. |
+| 🔊 **No audio setup** | No virtual cables: COM reads IVAO's volume in the Windows mixer. |
+| 🖥️ **PC dashboard** | Status, live audio chart, PTT key and settings, running in the system tray. |
+| ⬆️ **Updates itself** | Downloads the new version from GitHub, checks it and installs it with one click. |
 
 ## How it works
 
@@ -220,6 +213,20 @@ phone radio in `app/static/`, the PC window in `app/desktop/` (shown by
 bridge, never over the network). The type is [B612](https://b612-font.com/),
 designed by Airbus for cockpit displays; the phone's seven-segment digits are
 drawn in SVG.
+
+## Tests
+
+```bash
+py -m unittest discover -s tests
+```
+
+The tests cover the dead-man switch, two phones competing for PTT, the squelch and the ATC list. They never press a real key and need neither the simulator nor IVAO.
+
+## Known limitations
+
+- Windows and Microsoft Flight Simulator 2020 only, with an iPhone on the same Wi-Fi.
+- The installer is not code-signed, so SmartScreen may warn you.
+- The interface is in Portuguese.
 
 ## Disclaimer
 

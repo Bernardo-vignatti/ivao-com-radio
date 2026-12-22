@@ -1,20 +1,19 @@
-# COM — o iPhone como painel de rádio para a IVAO
+<div align="center">
 
-[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-FFA524.svg)](LICENSE)
-![Windows](https://img.shields.io/badge/PC-Windows%2010%2F11-293134.svg)
-![MSFS](https://img.shields.io/badge/sim-MSFS%202020-293134.svg)
-![Python](https://img.shields.io/badge/python-3.12%2B-293134.svg)
+<img src="app/static/icon-180.png" width="88" alt="COM">
 
-**[Read in English](README.md)**
+# COM
 
-O COM transforma o iPhone num rádio comm de painel para voar na rede IVAO com
-o Microsoft Flight Simulator: display no estilo de descarga de gás com
-frequência ativa e standby, botão de troca, botão giratório duplo, um botão
-grande de PTT e a lista de ATC online por perto, ordenada por distância.
-Tocar num controlador manda a frequência dele para o standby, como num rádio
-de verdade.
+**O iPhone como painel de rádio para a IVAO e o Microsoft Flight Simulator.**<br>
+PTT, frequências ativa e standby e ATC por perto. O áudio continua no PC.
 
-O áudio e o microfone continuam no PC. O celular é só o painel.
+[![Testes](https://github.com/Bernardo-vignatti/ivao-com-radio/actions/workflows/tests.yml/badge.svg)](https://github.com/Bernardo-vignatti/ivao-com-radio/actions/workflows/tests.yml)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-FFA524)](LICENSE)
+![Windows](https://img.shields.io/badge/PC-Windows%2010%2F11-293134)
+![MSFS](https://img.shields.io/badge/sim-MSFS%202020-293134)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776ab?logo=python&logoColor=white)
+
+[**Baixar**](https://github.com/Bernardo-vignatti/ivao-com-radio/releases/latest) · [Read in English](README.md)
 
 <p align="center">
   <img src="docs/radio.png" width="250" alt="Tela do rádio com alguém transmitindo: moldura verde, display de sete segmentos com ativa 122.800 e standby 118.700, botão giratório, PTT verde, lista de ATC por perto">
@@ -25,31 +24,24 @@ O áudio e o microfone continuam no PC. O celular é só o painel.
   <img src="docs/pc-window.png" width="600" alt="Painel do app no PC com cards de estado, espelho do rádio, gráfico do áudio do IVAO e ATC por perto">
 </p>
 
-## O que faz
+</div>
 
-- **PTT** pelo celular, com proteção contra tecla presa: se o Wi-Fi cair com
-  o botão apertado, o PC solta a tecla em 700 ms, e você nunca fica
-  transmitindo sem querer.
-- **Frequência ativa e standby** lidas e escritas no simulador. Troca como no
-  rádio real. O standby se sintoniza pelo botão giratório duplo (anel de fora
-  em MHz, miolo em kHz; um toque no miolo liga os canais de 8.33 kHz) ou pelo
-  teclado numérico.
-- **ATC por perto**, pelos dados públicos da IVAO, ordenado pela distância do
-  seu avião. Tocar num controlador carrega a frequência no standby.
-- **Indicador de recepção.** A moldura inteira da tela fica verde quando
-  alguém fala e vermelha quando é você, legível pelo canto do olho com o
-  celular num suporte.
-- **Jeito de app.** Adicione à tela de início uma vez: abre em tela cheia e
-  mostra "Aguardando o PC" até você abrir o COM no computador, e aí o rádio
-  aparece sozinho.
-- **Sem configurar som.** Sem cabo virtual e sem roteamento: o COM observa o
-  volume do IVAO no mixer do Windows para saber quando alguém está falando.
-- **Painel no PC, na bandeja do sistema.** Uma janela mostra o estado de cada
-  parte, um gráfico do áudio ao vivo para ajustar o squelch, a tecla de PTT e
-  todas as configurações. Fechar a janela deixa o COM rodando na bandeja; para
-  sair, use o menu da bandeja.
-- **Atualiza sozinho.** Quando sai uma versão nova no GitHub, a janela avisa;
-  um clique baixa, confere, instala e reabre o COM.
+## Por que existe
+
+Voar online é sintonizar e falar com as mãos ocupadas no avião. O COM coloca um rádio de painel no celular que você já tem, com display realista, botão giratório duplo e um PTT grande. Tocar num controlador manda a frequência para o standby, como num rádio de verdade.
+
+## Recursos
+
+| | |
+|---|---|
+| 🎙️ **PTT** | Com proteção contra tecla presa: se o Wi-Fi cair com o botão apertado, o PC solta a tecla em 700 ms. |
+| 📻 **Ativa e standby** | Lidas e escritas no simulador. Sintonize pelo botão duplo, com canais de 8.33 kHz, ou pelo teclado. |
+| 🗼 **ATC por perto** | Dados públicos da IVAO, por distância do seu avião. Um toque carrega no standby. |
+| 🟢 **Indicador de recepção** | A moldura inteira fica verde quando alguém fala e vermelha quando é você. |
+| 📱 **Jeito de app** | Abre em tela cheia pela tela de início e espera o PC sozinho. |
+| 🔊 **Sem configurar som** | Sem cabo virtual: o COM lê o volume do IVAO no mixer do Windows. |
+| 🖥️ **Painel no PC** | Estado, gráfico do áudio, tecla de PTT e configurações, na bandeja do sistema. |
+| ⬆️ **Atualiza sozinho** | Baixa a versão nova do GitHub, confere e instala com um clique. |
 
 ## Como funciona
 
@@ -222,6 +214,19 @@ pelo [pywebview](https://pywebview.flowrl.com/), que fala com o Python pela
 ponte dele, nunca pela rede). A fonte é a [B612](https://b612-font.com/),
 desenhada pela Airbus para displays de cockpit; os dígitos de sete segmentos
 do celular são desenhados em SVG.
+
+## Testes
+
+```bash
+py -m unittest discover -s tests
+```
+
+Os testes cobrem a proteção contra tecla presa, dois celulares disputando o PTT, o squelch e a lista de ATC. Eles não apertam tecla de verdade e não precisam do simulador nem da IVAO.
+
+## Limitações conhecidas
+
+- Só Windows e Microsoft Flight Simulator 2020, com um iPhone no mesmo Wi-Fi.
+- O instalador não é assinado, então o SmartScreen pode avisar.
 
 ## Aviso
 
